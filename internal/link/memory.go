@@ -39,7 +39,8 @@ func (m *MemoryStorage) GetByCode(ctx context.Context, code string) (*Link, erro
 	if !ok {
 		return nil, ErrNotFound
 	}
-	return l, nil
+	copy := *l
+	return &copy, nil
 }
 
 func (m *MemoryStorage) IncrementClicks(ctx context.Context, code string) error {
