@@ -75,10 +75,7 @@ func (s *Service) Resolve(ctx context.Context, code string) (*Link, error) {
 		return nil, err
 	}
 
-	if err := s.storage.IncrementClicks(ctx, code); err != nil {
-
-		_ = err
-	}
+	_ = s.storage.IncrementClicks(ctx, code)
 
 	return l, nil
 }
